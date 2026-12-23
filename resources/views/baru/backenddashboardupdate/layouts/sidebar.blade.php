@@ -112,15 +112,17 @@
                      </a>
                  </li>
 
+                 @if ($user->is_role == 2)
+                     <li class="nav-item">
+                         <a href="{{ route('pekerjaanindex') }}"
+                             class="nav-link {{ request()->routeIs('pekerjaanindex*') ? 'active' : '' }}">
+                             <i class="nav-icon fas fa-briefcase"></i>
+                             <p>Pekerjaan</p>
+                         </a>
+                     </li>
+                 @endif
 
-                 <li class="nav-item">
-                     <a href="{{ route('pekerjaanindex') }}"
-                         class="nav-link {{ request()->routeIs('pekerjaanindex*') ? 'active' : '' }}">
-                         <i class="nav-icon fas fa-briefcase"></i>
-                         <p>Pekerjaan</p>
-                     </a>
-                 </li>
-
+                 @if ($user->is_role == 2)
                  <li class="nav-item">
                      <a href="{{ route('lamaran.index') }}"
                          class="nav-link {{ request()->routeIs('lamaran.*') ? 'active' : '' }}">
@@ -128,6 +130,7 @@
                          <p>Lamaran Pekerjaan</p>
                      </a>
                  </li>
+                 @endif
 
 
                  {{-- Configuration --}}
